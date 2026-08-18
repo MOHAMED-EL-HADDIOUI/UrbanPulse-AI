@@ -1,0 +1,33 @@
+# --- data & artifacts (regenerable, never commit) ---
+data/
+*.parquet
+*.pkl
+*.npy
+
+# --- secrets: NEVER commit ---
+.env
+.env.*
+!.env.example
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# --- tooling caches ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- claude secrets ---
+.claude/settings.json
+.claude/settings.local.json
+
+# --- editor / OS ---
+.vscode/
+.idea/
+.DS_Store

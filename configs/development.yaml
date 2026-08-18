@@ -1,0 +1,37 @@
+# UrbanPulse AI - development configuration
+# Values here are defaults; environment variables override them (see .env.example).
+
+project:
+  name: urbanpulse-ai
+  city: new_york
+  timezone: America/New_York
+
+spatial:
+  unit: taxi_zone            # curated subset of NYC TLC taxi zones
+  neighbor_radius_m: 1300    # zones closer than this are graph neighbors
+
+data:
+  aggregation_window: 1h     # zone-hour buckets
+  raw_bucket: lakehouse/bronze
+  curated_bucket: lakehouse/silver
+  gold_bucket: lakehouse/gold
+
+synthetic:
+  start: "2026-05-01"
+  days: 45
+  seed: 42
+
+models:
+  forecasting:
+    name: zone_forecaster
+    horizons_minutes: [60, 180, 360]
+    training_window_days: 30
+    validation_window_days: 5
+  anomaly:
+    name: layered_detector_v1
+    alert_threshold: 0.80
+    contamination: 0.02
+
+services:
+  api_url: http://localhost:8000
+  dashboard_url: http://localhost:8000/

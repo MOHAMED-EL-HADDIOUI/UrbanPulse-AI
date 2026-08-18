@@ -1,0 +1,14 @@
+# --- runtime ---
+.git
+.gitignore
+.pytest_cache
+.ruff_cache
+__pycache__
+*.pyc
+*.egg-info
+data/
+.env
+tests/
+docs/
+Makefile
+.github/

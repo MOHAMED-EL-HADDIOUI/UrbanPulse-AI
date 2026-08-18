@@ -1,0 +1,264 @@
+# Recommended flagship project: **UrbanPulse AI**
+
+## Autonomous Urban Resilience and Mobility Intelligence Platform
+
+The strongest project I would recommend for your CV is **UrbanPulse AI**, a production-style platform that combines big-data engineering, real-time analytics, geospatial intelligence, multimodal AI, forecasting, optimization, and generative AI.
+
+The platform ingests mobility, air-quality, weather, public-service, and satellite data, then predicts urban problems before they become critical. An operator can ask questions such as:
+
+> “Which neighborhoods are likely to experience congestion and poor air quality during the next three hours, why is this happening, and what intervention would reduce the impact?”
+
+The system responds with forecasts, map visualizations, evidence, confidence scores, and recommended actions. This gives you a project that looks much closer to an **AI platform built by a professional data team** than a simple machine-learning notebook.
+
+## Why this project is valuable on a CV
+
+Many AI portfolios demonstrate only one model. UrbanPulse demonstrates the complete lifecycle: acquiring large datasets, building streaming pipelines, training multiple AI models, serving predictions through APIs, monitoring model quality, and providing an intelligent user interface.
+
+It also creates a strong narrative for interviews because it connects technical decisions to a real-world problem: **how can cities anticipate congestion, pollution, service incidents, and infrastructure stress while making decisions that are explainable and measurable?**
+
+## Main capabilities
+
+| Capability | What the platform does | Main AI or engineering skill demonstrated |
+|---|---|---|
+| Mobility forecasting | Predicts demand, congestion, and travel-time anomalies by geographic zone | Time-series forecasting, feature engineering, deep learning |
+| Air-quality forecasting | Estimates PM2.5 or other pollutant levels for future time windows | Multivariate forecasting, spatial modeling |
+| Anomaly detection | Detects unusual spikes in trips, complaints, pollution, or service events | Unsupervised learning, streaming analytics |
+| Geospatial intelligence | Connects events to neighborhoods, roads, landmarks, and environmental regions | PostGIS, spatial joins, geospatial machine learning |
+| Satellite analysis | Detects urban changes such as construction, vegetation loss, or heat-related patterns | Computer vision, remote sensing, image segmentation |
+| Decision optimization | Recommends interventions under constraints such as cost, emissions, and response time | Operations research, reinforcement learning concepts |
+| AI copilot | Explains forecasts and answers questions using trusted data and documents | LLM, RAG, tool calling, agent design |
+| Responsible AI | Shows uncertainty, data lineage, drift, and neighborhood-level performance | Explainable AI, fairness, governance |
+
+## Data sources
+
+Use real open data rather than randomly generated data. The NYC Open Data portal provides free public data published by city agencies and partners [1]. The NYC Taxi and Limousine Commission publishes trip records containing pickup and drop-off times, locations, distances, fares, passenger counts, and other fields, with large files distributed in Parquet format [2]. OpenAQ provides an open API and harmonized air-quality data from many sources [3]. Copernicus Data Space exposes APIs and Python-accessible interfaces for Earth-observation data, including Sentinel collections [4].
+
+| Data domain | Recommended source | How it is used |
+|---|---|---|
+| Taxi and mobility activity | [NYC TLC Trip Record Data][2] | Demand forecasting, route-level aggregation, congestion proxy, anomaly detection |
+| Public complaints and incidents | [NYC Open Data][1] | Event forecasting, service-demand analysis, text classification |
+| Air quality | [OpenAQ][3] | Pollution forecasting, anomaly detection, environmental risk layers |
+| Satellite imagery | [Copernicus Data Space APIs][4] | Land-cover, vegetation, construction, and urban-change features |
+| Geographic boundaries | NYC taxi zones, administrative boundaries, OpenStreetMap | Spatial joins, visualization, graph construction |
+
+For the first version, choose one city and one primary problem: **predict mobility and air-quality risk by zone**. The satellite and optimization components can then be added as advanced modules rather than making the first release unmanageably large.
+
+## End-to-end architecture
+
+```text
+Open data APIs / Parquet / Satellite imagery
+                    |
+                    v
+        Kafka or Redpanda event ingestion
+                    |
+                    v
+       Spark Structured Streaming + Airflow
+                    |
+          +---------+----------+
+          |                    |
+          v                    v
+   Data lakehouse          Operational stores
+ S3/MinIO + Iceberg       PostgreSQL/PostGIS
+       + Parquet           OpenSearch + Redis
+          |
+          v
+ Feature engineering and data quality
+   Spark / Polars / Great Expectations
+          |
+          +-------------------+------------------+
+          |                   |                  |
+          v                   v                  v
+ Forecasting models    Vision models       Anomaly models
+ XGBoost + TFT/GNN     SegFormer/ViT       Isolation Forest /
+                       on Sentinel data    Autoencoder
+          |
+          v
+ Model registry and monitoring
+ MLflow + Evidently + Prometheus/Grafana
+          |
+          +-------------------+------------------+
+          |                                      |
+          v                                      v
+ FastAPI prediction platform             LLM RAG copilot
+ REST/WebSocket APIs                     Vector DB + tools
+          |                                      |
+          +-------------------+------------------+
+                              v
+               React/Next.js geospatial dashboard
+```
+
+## Recommended technology stack
+
+| Layer | Technologies | Why it strengthens your profile |
+|---|---|---|
+| Programming | Python, SQL, TypeScript | Covers data, backend, and product development |
+| Data ingestion | Kafka or Redpanda, REST APIs, scheduled extractors | Demonstrates event-driven and batch ingestion |
+| Big-data processing | Apache Spark Structured Streaming, DuckDB, Polars | Shows distributed processing and efficient local analytics |
+| Storage | S3 or MinIO, Apache Iceberg, Parquet | Demonstrates modern lakehouse design |
+| Spatial data | PostgreSQL, PostGIS, GeoPandas, H3 | Demonstrates spatial indexing and geographic aggregation |
+| Search and retrieval | OpenSearch, Qdrant or pgvector | Supports event search and document retrieval |
+| Machine learning | PyTorch, XGBoost, scikit-learn | Covers deep learning and strong tabular baselines |
+| Forecasting | Temporal Fusion Transformer or Temporal Graph Neural Network | Demonstrates advanced temporal and spatial modeling |
+| Computer vision | Rasterio, TorchGeo, SegFormer or U-Net | Adds satellite-image understanding |
+| Generative AI | LLM with RAG, structured outputs, tool calling | Creates a useful AI copilot instead of a generic chatbot |
+| MLOps | MLflow, DVC, Evidently, Great Expectations | Shows reproducibility, monitoring, and data quality |
+| APIs and frontend | FastAPI, WebSockets, React, MapLibre or deck.gl | Produces an interactive professional product |
+| Infrastructure | Docker, Kubernetes or Docker Compose, Terraform | Demonstrates deployment and platform engineering |
+| Observability | Prometheus, Grafana, OpenTelemetry | Shows production-readiness and reliability thinking |
+| CI/CD and security | GitHub Actions, pytest, Ruff, pre-commit, OAuth/JWT | Demonstrates professional software engineering |
+
+The important point is not to claim that you used every tool. Use a coherent subset in the MVP and add the advanced tools only when they solve a real architectural problem.
+
+## AI modules to implement
+
+### 1. Forecasting engine
+
+Create zone-level features such as hour of day, day of week, holidays, lagged demand, rolling averages, weather variables, air-quality history, and neighboring-zone activity. Start with **XGBoost** as a strong baseline. Then compare it with a **Temporal Fusion Transformer** or a **Temporal Graph Neural Network** where each geographic zone is represented as a graph node.
+
+Your model should produce both a prediction and an uncertainty interval. The dashboard should display statements such as: “Expected demand: 1,250 trips, confidence range: 1,080–1,420.” This is more professional than presenting a single unexplained number.
+
+### 2. Streaming anomaly detection
+
+Replay historical events as if they were arriving in real time through Kafka. Detect unusual behavior such as a sudden increase in trip duration, abnormal pollution readings, or an unexpected concentration of public complaints.
+
+Use a layered approach: statistical thresholds for explainability, Isolation Forest for unsupervised detection, and an autoencoder or change-point detector as an advanced model. Each alert should include the affected area, severity, evidence, and a link to the underlying records.
+
+### 3. Multimodal satellite intelligence
+
+Use satellite imagery to create additional spatial features. A computer-vision model can identify changes in vegetation, construction patterns, or land-cover categories. You do not need to build a perfect remote-sensing model; the goal is to demonstrate the complete pipeline from raster acquisition to tiled visualization and model inference.
+
+The most impressive version would combine satellite embeddings with tabular mobility and environmental features, creating a **multimodal urban-risk model**.
+
+### 4. Decision recommendation engine
+
+Build a constrained optimization module that compares possible interventions. For example, the system could compare traffic diversion, public-transport capacity changes, targeted inspection, or temporary service allocation.
+
+The objective function can combine predicted congestion, pollution risk, estimated operational cost, fairness across neighborhoods, and response time. This makes the project more advanced than prediction alone because it answers the question: **what should be done next?**
+
+### 5. Explainable RAG copilot
+
+The AI copilot should not answer from general model memory. It should retrieve current forecasts, anomaly records, model documentation, data dictionaries, and city-policy documents. It should then call tools such as:
+
+```text
+get_forecast(zone, horizon)
+get_active_alerts(city, severity)
+compare_zones(zone_a, zone_b, metric)
+explain_prediction(model_id, timestamp, zone)
+run_intervention_simulation(parameters)
+```
+
+Every answer should include the data timestamp, model version, confidence, and source records. This demonstrates **grounded generative AI, function calling, retrieval, and AI observability**.
+
+## Suggested repository structure
+
+```text
+urbanpulse-ai/
+├── apps/
+│   ├── api/                 # FastAPI prediction and copilot API
+│   ├── dashboard/           # React and MapLibre interface
+│   └── stream-replayer/     # Historical data replay into Kafka
+├── data-platform/
+│   ├── ingestion/           # API and Parquet ingestion jobs
+│   ├── schemas/             # Pydantic and event schemas
+│   ├── spark_jobs/          # Batch and streaming transformations
+│   └── quality/              # Data quality checks
+├── ml/
+│   ├── forecasting/
+│   ├── anomaly_detection/
+│   ├── computer_vision/
+│   ├── optimization/
+│   └── evaluation/
+├── llm/
+│   ├── retrieval/
+│   ├── tools/
+│   ├── prompts/
+│   └── guardrails/
+├── infrastructure/
+│   ├── docker-compose.yml
+│   ├── terraform/
+│   └── kubernetes/
+├── notebooks/
+├── tests/
+├── docs/
+│   ├── architecture.md
+│   ├── model_card.md
+│   └── data_lineage.md
+└── README.md
+```
+
+## Implementation roadmap
+
+| Phase | Duration | Deliverable | Skills demonstrated |
+|---|---:|---|---|
+| Foundation | Week 1 | Architecture document, data contracts, repository, Docker setup | System design, Git, containers |
+| Data platform | Weeks 2–3 | Ingestion jobs, Parquet lake, PostGIS schema, quality checks | APIs, SQL, Spark, data engineering |
+| Analytics MVP | Weeks 4–5 | Zone-level dashboards and exploratory analysis | Statistics, geospatial analysis, visualization |
+| Forecasting | Weeks 6–7 | Baseline and advanced forecasting models with model registry | ML, deep learning, experiment tracking |
+| Streaming intelligence | Week 8 | Kafka replay, anomaly alerts, WebSocket updates | Streaming, event-driven architecture |
+| Multimodal AI | Week 9 | Satellite feature extraction or segmentation pipeline | Computer vision, remote sensing |
+| Decision engine | Week 10 | Intervention simulation and constrained optimization | Optimization, simulation, explainability |
+| AI copilot | Week 11 | RAG assistant with evidence and tool calling | LLM engineering, retrieval, guardrails |
+| Production polish | Week 12 | Monitoring, tests, CI/CD, demo video, documentation | MLOps, DevOps, communication |
+
+## Evaluation plan
+
+A professional project must evaluate more than model accuracy. Evaluate prediction quality, system reliability, explainability, and practical usefulness.
+
+| Area | Metrics to report |
+|---|---|
+| Forecasting | MAE, RMSE, MAPE or sMAPE, prediction-interval coverage |
+| Anomaly detection | Precision, recall, F1 score, detection delay, false-alert rate |
+| Satellite vision | IoU, F1 score, precision, recall, inference time |
+| RAG copilot | Retrieval Recall@K, grounded-answer rate, citation completeness, tool-call accuracy |
+| Data platform | Events per second, pipeline freshness, processing latency, failed-job rate |
+| API | P50/P95 latency, throughput, error rate, uptime during the demo |
+| Fairness | Error comparison across neighborhoods and population or service categories where appropriate |
+| Reproducibility | Dataset version, code commit, model version, feature version, experiment metadata |
+
+Do not invent impressive metrics. Use a transparent evaluation report showing the baseline, the advanced model, the test period, and the limitations of the data.
+
+## The final demonstration scenario
+
+Your demo should tell a five-minute story rather than showing disconnected screens.
+
+First, the dashboard displays a live city map with mobility demand, pollution levels, and active anomalies. Then a simulated event is injected into the streaming pipeline. The system detects the event and updates the map. The forecasting model predicts the next few hours. The copilot explains the likely causes using retrieved evidence. Finally, the optimization module compares several interventions and shows their predicted trade-offs.
+
+This sequence demonstrates **data ingestion, streaming, AI inference, explanation, decision support, and product design in one coherent narrative**.
+
+## CV-ready description
+
+You can include the following version on your CV after implementation:
+
+> **UrbanPulse AI — Multimodal Urban Resilience and Mobility Intelligence Platform**
+>
+> Built an end-to-end AI and big-data platform that ingests mobility, air-quality, public-service, and satellite data through batch and streaming pipelines; implemented geospatial feature engineering, zone-level forecasting, anomaly detection, computer-vision analysis, constrained intervention optimization, and an evidence-grounded LLM copilot; deployed model APIs and a real-time geospatial dashboard with MLflow tracking, data-quality checks, drift monitoring, Docker, CI/CD, and observability.
+
+A more measurable version, once you have real results, would be:
+
+> Developed a streaming geospatial analytics system processing **[X] events/day** and serving forecasts for **[Y] geographic zones**; improved the forecasting baseline by **[Z]% MAE**, achieved **[A] F1** for anomaly detection, and reduced API P95 latency to **[B] ms** through feature caching and asynchronous inference.
+
+## How to make it look genuinely professional
+
+The difference between an average portfolio project and an excellent one will be the documentation. Include an architecture diagram, data contracts, a model card, a data-lineage diagram, an evaluation report, a short threat model, and a clear explanation of limitations. Add automated tests and a reproducible one-command local deployment.
+
+You should also include a section called **“What this system does not claim”**. Explain that forecasts are decision-support outputs, satellite observations have limitations, and correlation does not prove causality. This signals maturity to experienced interviewers.
+
+## Best project title for your CV
+
+Use this title:
+
+> **UrbanPulse AI: Real-Time Multimodal Urban Intelligence and Resilience Platform**
+
+It communicates three valuable ideas immediately: **real-time systems, multimodal AI, and a practical decision-support product**.
+
+The project should not literally use every AI technology available. The strongest engineering signal comes from showing that each technology has a clear purpose, that the system is measurable, and that the final product works from ingestion to user-facing decision support.
+
+## References
+
+[1]: https://opendata.cityofnewyork.us/ "NYC Open Data — Open Data for All New Yorkers"
+
+[2]: https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page "NYC Taxi & Limousine Commission — TLC Trip Record Data"
+
+[3]: https://openaq.org/ "OpenAQ — Open Air Quality Data"
+
+[4]: https://documentation.dataspace.copernicus.eu/APIs.html "Copernicus Data Space Ecosystem — APIs"

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UrbanPulse AI — Operations Console</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="pulse-dot" id="conn-dot"></span>
+      <h1>UrbanPulse <span class="accent">AI</span></h1>
+      <span class="subtitle">NYC zone-hour intelligence</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-replay" class="btn primary">Replay stream (24h)</button>
+      <button id="btn-refresh" class="btn">Refresh</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Map -->
+    <section class="card map-card">
+      <div class="card-head">
+        <h2>Live zone map</h2>
+        <div class="metric-toggle">
+          <button class="chip active" data-metric="trip_count">Trips</button>
+          <button class="chip" data-metric="pm25_mean">PM2.5</button>
+        </div>
+      </div>
+      <div id="map-wrap"><svg id="map" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <!-- Alerts -->
+    <section class="card">
+      <div class="card-head">
+        <h2>Alerts <span class="badge" id="alert-count">0</span></h2>
+        <span class="hint" id="ws-state">connecting…</span>
+      </div>
+      <ul id="alert-list" class="alert-list"></ul>
+    </section>
+
+    <!-- Zone detail -->
+    <section class="card">
+      <div class="card-head"><h2 id="zone-title">Zone detail</h2></div>
+      <div id="zone-meta" class="zone-meta muted">Select a zone on the map.</div>
+      <div class="chart-wrap"><canvas id="history-chart" width="560" height="220"></canvas></div>
+      <div class="forecast-box" id="forecast-box"></div>
+      <button id="btn-decide" class="btn" disabled>Recommend interventions</button>
+      <div id="decision-box" class="decision-box"></div>
+    </section>
+
+    <!-- Models & ops -->
+    <section class="card">
+      <div class="card-head"><h2>Models &amp; drift</h2></div>
+      <table class="metrics-table" id="model-table">
+        <thead><tr><th>Model</th><th>Stage</th><th>MAE</th><th>Coverage</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div id="drift-box" class="drift-box"></div>
+      <div id="status-box" class="status-box"></div>
+    </section>
+
+    <!-- Copilot -->
+    <section class="card copilot-card">
+      <div class="card-head"><h2>Copilot</h2><span class="hint">grounded · abstains when unsure</span></div>
+      <div id="copilot-log" class="copilot-log"></div>
+      <form id="copilot-form" class="copilot-form">
+        <input id="copilot-input" type="text" autocomplete="off"
+               placeholder="Ask about zones, forecasts, alerts, models, pipeline…">
+        <button class="btn primary" type="submit">Ask</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="footer-status">—</span>
+  </footer>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
