@@ -1,0 +1,35 @@
+<svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0ea5e9"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+
+  <!-- rounded background -->
+  <rect x="8" y="8" width="224" height="224" rx="48" fill="url(#bg)"/>
+
+  <!-- city skyline -->
+  <g fill="#ffffff" opacity="0.85">
+    <rect x="36" y="120" width="24" height="64" rx="3"/>
+    <rect x="70" y="96" width="30" height="88" rx="3"/>
+    <rect x="110" y="104" width="22" height="80" rx="3"/>
+    <rect x="140" y="112" width="34" height="72" rx="3"/>
+    <rect x="184" y="124" width="20" height="60" rx="3"/>
+  </g>
+
+  <!-- pulse line -->
+  <polyline points="16,64 64,64 80,64 96,34 116,94 132,48 148,64 210,64"
+    stroke="url(#pulse)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- dot -->
+  <circle cx="210" cy="64" r="6" fill="#22d3ee"/>
+
+  <text x="120" y="226" text-anchor="middle" font-family="Segoe UI, -apple-system, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff" letter-spacing="1">
+    URBANPULSE AI
+  </text>
+</svg>
